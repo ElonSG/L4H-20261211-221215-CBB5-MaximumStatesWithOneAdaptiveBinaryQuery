@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-221215-CBB5-MaximumStatesWithOneAdaptiveBinaryQuery",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $d$, determine the largest $n$ for which there exist $n$ pairwise distinct density operators on $\\mathbb{C}^d$ that can be perfectly distinguished using a single adaptive binary query after measurement. First the receiver performs a finite positive operator-valued measurement. The measurement outcome then determines a partition of the state labels into two cells. The sender truthfully reports which cell contains the true label, and the receiver uses that bit and the outcome to guess the label.\n\nThe exact-value target is $\\left\\lfloor 3d/2\\right\\rfloor$. Establish attainability and prove that every ensemble admitting such a strategy has at most this many states.",
+          "title": "Maximum number of quantum states distinguishable with one adaptive binary query",
+          "value": "Determines the exact maximum number of distinct quantum states that a measurement followed by one outcome-dependent binary query can identify with zero error in each finite positive dimension."
+        },
+        "zh": {
+          "statement": "对每个正整数 $d$，确定最大的 $n$，使得 $\\mathbb{C}^d$ 上存在 $n$ 个两两不同的密度算子，可通过测量后的一次自适应二元查询实现完美判别。接收方先实施有限结果的正算子值测量，再根据测量结果把态标签划分为两组。发送方如实返回真实标签位于哪一组，接收方用这一比特和测量结果猜测标签。\n\n精确值目标为 $\\left\\lfloor 3d/2\\right\\rfloor$。既要构造达到该值的系综，也要证明任何能以此方式完美判别的系综至多含这么多个态。",
+          "title": "一次自适应二元查询可完美判别的最大量子态数",
+          "value": "确定每个有限正维数下，通过先测量、再按测量结果选择一次二元查询，可以零错误判别的不同量子态的精确最大数目。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hanwool Lee",
+          "Teiko Heinosaari"
+        ],
+        "locator": "Page five, Maximal Number of Perfectly Distinguishable States, final paragraph before Discussion.",
+        "path": "README.md",
+        "prior_credit": "Hanwool Lee and Teiko Heinosaari posed the exact maximum question and gave a construction attaining the stated count. Their Proposition Three gives the upper bound in dimensions up to three.",
+        "revision": "5f085c29b080a624bb029531c39af09d2826cbe0",
+        "sha256": "fa3337a511518fe3766312a7a2bb3c93bcd598cbd3306bd7e9984fdab776aff5"
+      },
+      "state": "preparing",
+      "target_digest": "ae8c1e2dc3ada7f9b57a33556bc2a0aade7182f9d5b276efbf2b387f3213cfe6"
+    }
+  }
 }
