@@ -32,8 +32,8 @@
         "locator": "Page five, Maximal Number of Perfectly Distinguishable States, final paragraph before Discussion.",
         "path": "README.md",
         "prior_credit": "Hanwool Lee and Teiko Heinosaari posed the exact maximum question and gave a construction attaining the stated count. Their Proposition Three gives the upper bound in dimensions up to three.",
-        "revision": "5f085c29b080a624bb029531c39af09d2826cbe0",
-        "sha256": "fa3337a511518fe3766312a7a2bb3c93bcd598cbd3306bd7e9984fdab776aff5"
+        "revision": "e5240db0736a3e77069700a56f7c6fd85a2df910",
+        "sha256": "6220296cc9d422af744ccaee473fb60cc9693a24eb232f496d08583afab686c0"
       },
       "state": "preparing",
       "target_digest": "ae8c1e2dc3ada7f9b57a33556bc2a0aade7182f9d5b276efbf2b387f3213cfe6"
