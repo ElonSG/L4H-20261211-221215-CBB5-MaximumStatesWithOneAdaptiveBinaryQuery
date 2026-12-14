@@ -1,0 +1,148 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $d$",
+      "id": "positive-dimension",
+      "lean_fragment": "  ∀ d : ℕ, 0 < d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "determine the largest $n$ for which there exist $n$ pairwise distinct density operators on $\\mathbb{C}^d$",
+      "id": "labels-and-existence",
+      "lean_fragment": "    let feasible : ℕ → Prop := fun n =>\n      0 < n ∧\n        ∃ states : Fin n → Matrix (Fin d) (Fin d) ℂ,\n          Function.Injective states ∧\n          (∀ label, isPositive (states label) ∧ Matrix.trace (states label) = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $\\rho_i\\ne\\rho_j$ for distinct labels $i$ and $j$.",
+      "id": "pairwise-distinct",
+      "lean_fragment": "          Function.Injective states ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The state operators satisfy $\\rho_i\\succeq 0$",
+      "id": "positive-semidefinite",
+      "lean_fragment": "    let isPositive : Matrix (Fin d) (Fin d) ℂ → Prop := fun operator =>\n      operator.IsHermitian ∧\n        ∀ vector : Fin d → ℂ,\n          0 ≤ (Finset.sum Finset.univ (fun row : Fin d =>\n            star (vector row) * Finset.sum Finset.univ (fun column : Fin d =>\n              operator row column * vector column))).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The state operators satisfy $\\rho_i\\succeq 0$ and $\\operatorname{tr}(\\rho_i)=1$",
+      "id": "trace-one",
+      "lean_fragment": "          (∀ label, isPositive (states label) ∧ Matrix.trace (states label) = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the formal target a finite measurement has effects $M_z\\succeq 0$ with $\\sum_z M_z=I_d$.",
+      "id": "finite-povm",
+      "lean_fragment": "          ∃ (m : ℕ) (effects : Fin m → Matrix (Fin d) (Fin d) ℂ)\n            (candidates : Fin m → Finset (Fin n)),\n            0 < m ∧\n            (∀ outcome, isPositive (effects outcome)) ∧\n            Finset.sum Finset.univ effects = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each measurement outcome $z$, the receiver chooses a function $b_z$ from the state labels to $\\{0,1\\}$. The function may be constant. The sender truthfully returns the value of $b_z$ on the true label, and the receiver uses that bit and the outcome to guess the label.",
+      "id": "adaptive-binary-query",
+      "lean_fragment": "          ∃ (m : ℕ) (effects : Fin m → Matrix (Fin d) (Fin d) ℂ)\n            (candidates : Fin m → Finset (Fin n)),\n            0 < m ∧\n            (∀ outcome, isPositive (effects outcome)) ∧\n            Finset.sum Finset.univ effects = 1 ∧\n            ∀ outcome, (candidates outcome).card ≤ 2 ∧\n              ∀ label, label ∉ candidates outcome →\n                (Matrix.trace (states label * effects outcome)).re = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Perfect discrimination requires correct identification with probability one conditional on every label. Equivalently, the average success probability is one for a prior assigning strictly positive probability to every label.",
+      "id": "conditional-zero-error",
+      "lean_fragment": "            ∀ outcome, (candidates outcome).card ≤ 2 ∧\n              ∀ label, label ∉ candidates outcome →\n                (Matrix.trace (states label * effects outcome)).re = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At every outcome $z$, there is a candidate set $S_z$ of at most two labels such that $\\operatorname{tr}(\\rho_i M_z)=0$ for every $i\\notin S_z$.",
+      "id": "outcome-candidate-support",
+      "lean_fragment": "            (candidates : Fin m → Finset (Fin n)),\n            0 < m ∧\n            (∀ outcome, isPositive (effects outcome)) ∧\n            Finset.sum Finset.univ effects = 1 ∧\n            ∀ outcome, (candidates outcome).card ≤ 2 ∧\n              ∀ label, label ∉ candidates outcome →\n                (Matrix.trace (states label * effects outcome)).re = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\operatorname{tr}(\\rho_i M_z)=0$ for every $i\\notin S_z$.",
+      "id": "matrix-product-and-real-trace",
+      "lean_fragment": "                (Matrix.trace (states label * effects outcome)).re = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In dimension $d=1$, trace one forces the unique density operator to be $[1]$. The single measurement effect $[1]$ and a constant query identify its label with certainty, so the maximum in dimension one is $1$.",
+      "id": "dimension-one",
+      "lean_fragment": "  ∀ d : ℕ, 0 < d →\n    let isPositive : Matrix (Fin d) (Fin d) ℂ → Prop := fun operator =>\n      operator.IsHermitian ∧\n        ∀ vector : Fin d → ℂ,\n          0 ≤ (Finset.sum Finset.univ (fun row : Fin d =>\n            star (vector row) * Finset.sum Finset.univ (fun column : Fin d =>\n              operator row column * vector column))).re\n    let feasible : ℕ → Prop := fun n =>\n      0 < n ∧\n        ∃ states : Fin n → Matrix (Fin d) (Fin d) ℂ,\n          Function.Injective states ∧\n          (∀ label, isPositive (states label) ∧ Matrix.trace (states label) = 1) ∧\n          ∃ (m : ℕ) (effects : Fin m → Matrix (Fin d) (Fin d) ℂ)\n            (candidates : Fin m → Finset (Fin n)),\n            0 < m ∧\n            (∀ outcome, isPositive (effects outcome)) ∧\n            Finset.sum Finset.univ effects = 1 ∧\n            ∀ outcome, (candidates outcome).card ≤ 2 ∧\n              ∀ label, label ∉ candidates outcome →\n                (Matrix.trace (states label * effects outcome)).re = 0\n    feasible (3 * d / 2) ∧\n      ∀ n : ℕ, feasible n → n ≤ 3 * d / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The exact-value target is $\\left\\lfloor 3d/2\\right\\rfloor$. Establish attainability",
+      "id": "attainment",
+      "lean_fragment": "    feasible (3 * d / 2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "prove that every ensemble admitting such a strategy has at most this many states.",
+      "id": "universal-upper-bound",
+      "lean_fragment": "      ∀ n : ℕ, feasible n → n ≤ 3 * d / 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2d8646e56c2813f39639d4e081547c89b8864c18",
+  "reading": {
+    "en": {
+      "contribution": "Determine the exact maximum number of distinct density operators that one adaptive yes-or-no query can distinguish with zero error in any positive finite dimension. Attain the integer part of three halves of the dimension and prove the matching upper bound.",
+      "credit": "Hanwool Lee and Teiko Heinosaari posed two questions after equation 26 on page 5 of their first preprint. Their construction attains the proposed count in dimensions at least two. Proposition 3 supplies matching bounds in dimensions two and three. In dimension one there is just one density operator.",
+      "motivation": "A receiver who can ask one yes-or-no question after seeing a quantum measurement outcome can distinguish more states than a receiver who must fix the question in advance. For example, a measurement can rule out one of the three trine states of a qubit and let the receiver use the bit to choose between the two remaining possibilities.",
+      "statement": "For each positive integer $d$, determine the largest $n$ for which there exist $n$ pairwise distinct density operators on $\\mathbb{C}^d$ that can be perfectly distinguished using a single adaptive binary query after measurement. First the receiver performs a finite positive operator-valued measurement. For each measurement outcome $z$, the receiver chooses a function $b_z$ from the state labels to $\\{0,1\\}$. The function may be constant. The sender truthfully returns the value of $b_z$ on the true label, and the receiver uses that bit and the outcome to guess the label.\n\nThe exact-value target is $\\left\\lfloor 3d/2\\right\\rfloor$. Establish attainability and prove that every ensemble admitting such a strategy has at most this many states.",
+      "title": "Maximum number of quantum states distinguishable with one adaptive binary query"
+    },
+    "zh": {
+      "contribution": "确定每个有限正维数下，一次自适应是非问答可零错误判别的两两不同密度算子的最大个数。证明该个数的上界是维数乘以二分之三后向下取整，并构造达到上界的态族。",
+      "credit": "Hanwool Lee 和 Teiko Heinosaari 在第一版预印本第 5 页式 26 之后提出两个相关问题，并在维数至少为二时构造了达到候选个数的态族。命题 3 为二维和三维提供相同上界。一维只有一个密度算子。",
+      "motivation": "接收方看到量子测量结果后再选择一个是非问题，可以扩大能无误判别的态族。例如，对三个二维三重态作适当测量，每一结果可排除其中一态，再用一比特区别剩下的两个标签。",
+      "statement": "对每个正整数 $d$，确定最大的 $n$，使得 $\\mathbb{C}^d$ 上存在 $n$ 个两两不同的密度算子，可通过测量后的一次自适应二元查询实现完美判别。接收方先实施有限结果的正算子值测量。对于每个测量结果 $z$，接收方选定一个从态标签映射到 $\\{0,1\\}$ 的函数 $b_z$，允许该函数为常量。发送方如实返回 $b_z$ 在真实标签上的值，接收方用这一比特和测量结果猜测标签。\n\n精确值目标为 $\\left\\lfloor 3d/2\\right\\rfloor$。既要构造达到该值的系综，也要证明任何能以此方式完美判别的系综至多含这么多个态。",
+      "title": "一次自适应二元查询可完美判别的最大量子态数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-221215-CBB5-MaximumStatesWithOneAdaptiveBinaryQuery",
+  "review_scope": {
+    "boundary_cases": "d=1 的唯一态、唯一结果和常量回答给出精确值一，d=2、3 的精确值分别为三和四。零效应可取空候选，单候选可用常量，n=0 不影响最大值。",
+    "correspondence": {
+      "conclusion": "目标要求 feasible (3 * d / 2) 与 ∀ n : ℕ, feasible n → n ≤ 3 * d / 2 同时成立，即候选值可达并为全体可行系综的上界。",
+      "correspondence": "对每个结果，零错误使正概率标签在两个比特值上的映射为单射，从而至多有两个。反向用候选集分配比特和解码，单标签及不可达分支可取常量。半正定使矩阵乘积迹为非负实数，因此取实部为零保留同一条件。自然数整除对应取整。",
+      "definitions": "第 2 页式（1）、（2）、（5）定义 POVM、诚实的一比特回答和依赖测量结果的查询。第 3 页式（12）说明如何由回答和结果解码，第 7 页式（27）之后给出 Born 条件概率矩阵。",
+      "hypotheses": "在每个正自然数维数下，选有限非空、两两不同的半正定迹一复密度算子，使用一组有限 POVM，并要求每个标签均零错误。题面允许每个结果的查询函数为常量。",
+      "reviewer": "site-review-cVvDIEPddo7A_yXgZR0gvmTYbV4bSgyNSOjguaDnKkw",
+      "scope": "预印本的成块构造覆盖 d≥2，命题 3 的匹配上界覆盖 d=2,3，一维由密度算子的唯一性直接确定。一般上界量化任意正维的可行态族，允许混态及任意有限 POVM。版本所述的开放状态以 2026 年 8 月 2 日为界。",
+      "source_statement": "arXiv:2608.01167v1 第 5 页右栏式（26）列出 ⌊3d/2⌋。讨论节前最后一段先询问是否存在 n>⌊3d/2⌋ 且自适应成功率为一的系综，随后问一次二元查询的精确最大可判别数。"
+    },
+    "dependencies": "数学对应使用有限维复矩阵、标准矩阵乘法、Hermitian 二次型、正半定平方根、迹的循环性、Born 概率、有限集基数和自然数整除。",
+    "domains": "d、n 和 m 属于自然数，feasible 及测量见证要求 n,m>0，外层要求 d>0。状态及效应为 Fin d 上的复方阵，标签和结果分别按 Fin n 和 Fin m 索引。",
+    "nonvacuity": "每个正维都允许一个迹一秩一投影与单效应 I_d。式（25）及其后的三维块构造给出 d≥2 时达到候选数的见证，d=1 由 [1] 达到。",
+    "preparer": "site-publication-2d8646e56c2813f39639d4e081547c89b8864c18",
+    "reviewer": "site-review-cVvDIEPddo7A_yXgZR0gvmTYbV4bSgyNSOjguaDnKkw",
+    "source_sha256": "08f154d1be5055335e3b3988795c966d0fd3cf2ccd31c71a8760504dc50851d2",
+    "target_digest": "ae8c1e2dc3ada7f9b57a33556bc2a0aade7182f9d5b276efbf2b387f3213cfe6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hanwool Lee",
+      "Teiko Heinosaari"
+    ],
+    "locator": "Page 5, right column, “Maximal Number of Perfectly Distinguishable States,” equation (26) and the two questions in the final paragraph before “Discussion.”",
+    "path": "README.md",
+    "prior_credit": "Lee and Heinosaari posed the exact maximum question and gave a construction attaining the count in equation (26) in every dimension at least two. Proposition 3 gives the upper bound of the dimension plus one in dimensions at most three. It matches the target count in dimensions two and three.",
+    "revision": "2d8646e56c2813f39639d4e081547c89b8864c18",
+    "sha256": "08f154d1be5055335e3b3988795c966d0fd3cf2ccd31c71a8760504dc50851d2"
+  },
+  "source_digest": "08f154d1be5055335e3b3988795c966d0fd3cf2ccd31c71a8760504dc50851d2",
+  "sources": {
+    "README.md": {
+      "sha256": "08f154d1be5055335e3b3988795c966d0fd3cf2ccd31c71a8760504dc50851d2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 0 < d →\n    let isPositive : Matrix (Fin d) (Fin d) ℂ → Prop := fun operator =>\n      operator.IsHermitian ∧\n        ∀ vector : Fin d → ℂ,\n          0 ≤ (Finset.sum Finset.univ (fun row : Fin d =>\n            star (vector row) * Finset.sum Finset.univ (fun column : Fin d =>\n              operator row column * vector column))).re\n    let feasible : ℕ → Prop := fun n =>\n      0 < n ∧\n        ∃ states : Fin n → Matrix (Fin d) (Fin d) ℂ,\n          Function.Injective states ∧\n          (∀ label, isPositive (states label) ∧ Matrix.trace (states label) = 1) ∧\n          ∃ (m : ℕ) (effects : Fin m → Matrix (Fin d) (Fin d) ℂ)\n            (candidates : Fin m → Finset (Fin n)),\n            0 < m ∧\n            (∀ outcome, isPositive (effects outcome)) ∧\n            Finset.sum Finset.univ effects = 1 ∧\n            ∀ outcome, (candidates outcome).card ≤ 2 ∧\n              ∀ label, label ∉ candidates outcome →\n                (Matrix.trace (states label * effects outcome)).re = 0\n    feasible (3 * d / 2) ∧\n      ∀ n : ℕ, feasible n → n ≤ 3 * d / 2\n",
+    "state": "preparing",
+    "target_digest": "ae8c1e2dc3ada7f9b57a33556bc2a0aade7182f9d5b276efbf2b387f3213cfe6"
+  },
+  "target_id": "proposition"
+}
