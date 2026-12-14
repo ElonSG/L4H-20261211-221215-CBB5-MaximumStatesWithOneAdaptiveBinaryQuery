@@ -24,6 +24,30 @@
           "value": "确定每个有限正维数下，通过先测量、再按测量结果选择一次二元查询，可以零错误判别的不同量子态的精确最大数目。"
         }
       },
+      "review": {
+        "boundary_cases": "d=1 的唯一态、唯一结果和常量回答给出精确值一，d=2、3 的精确值分别为三和四。零效应可取空候选，单候选可用常量，n=0 不影响最大值。",
+        "correspondence": {
+          "conclusion": "目标要求 feasible (3 * d / 2) 与 ∀ n : ℕ, feasible n → n ≤ 3 * d / 2 同时成立，即候选值可达并为全体可行系综的上界。",
+          "correspondence": "对每个结果，零错误使正概率标签在两个比特值上的映射为单射，从而至多有两个。反向用候选集分配比特和解码，单标签及不可达分支可取常量。半正定使矩阵乘积迹为非负实数，因此取实部为零保留同一条件。自然数整除对应取整。",
+          "definitions": "第 2 页式（1）、（2）、（5）定义 POVM、诚实的一比特回答和依赖测量结果的查询。第 3 页式（12）说明如何由回答和结果解码，第 7 页式（27）之后给出 Born 条件概率矩阵。",
+          "hypotheses": "在每个正自然数维数下，选有限非空、两两不同的半正定迹一复密度算子，使用一组有限 POVM，并要求每个标签均零错误。题面允许每个结果的查询函数为常量。",
+          "reviewer": "site-review-cVvDIEPddo7A_yXgZR0gvmTYbV4bSgyNSOjguaDnKkw",
+          "scope": "预印本的成块构造覆盖 d≥2，命题 3 的匹配上界覆盖 d=2,3，一维由密度算子的唯一性直接确定。一般上界量化任意正维的可行态族，允许混态及任意有限 POVM。版本所述的开放状态以 2026 年 8 月 2 日为界。",
+          "source_statement": "arXiv:2608.01167v1 第 5 页右栏式（26）列出 ⌊3d/2⌋。讨论节前最后一段先询问是否存在 n>⌊3d/2⌋ 且自适应成功率为一的系综，随后问一次二元查询的精确最大可判别数。"
+        },
+        "dependencies": "数学对应使用有限维复矩阵、标准矩阵乘法、Hermitian 二次型、正半定平方根、迹的循环性、Born 概率、有限集基数和自然数整除。",
+        "domains": "d、n 和 m 属于自然数，feasible 及测量见证要求 n,m>0，外层要求 d>0。状态及效应为 Fin d 上的复方阵，标签和结果分别按 Fin n 和 Fin m 索引。",
+        "evidence": {
+          "audit_sha256": "9ae1ef12b6d53881a9f936f76d6bb328fe5d57d26620a643c0de236bc0d23e05",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a8cee5fdd71172e4ecc30d1fb80c651455de5a4bd4cbe0a3328ddbc5ded793b7"
+        },
+        "nonvacuity": "每个正维都允许一个迹一秩一投影与单效应 I_d。式（25）及其后的三维块构造给出 d≥2 时达到候选数的见证，d=1 由 [1] 达到。",
+        "preparer": "site-publication-2d8646e56c2813f39639d4e081547c89b8864c18",
+        "reviewer": "site-review-cVvDIEPddo7A_yXgZR0gvmTYbV4bSgyNSOjguaDnKkw",
+        "source_sha256": "08f154d1be5055335e3b3988795c966d0fd3cf2ccd31c71a8760504dc50851d2",
+        "target_digest": "ae8c1e2dc3ada7f9b57a33556bc2a0aade7182f9d5b276efbf2b387f3213cfe6"
+      },
       "source": {
         "authors": [
           "Hanwool Lee",
@@ -35,7 +59,7 @@
         "revision": "2d8646e56c2813f39639d4e081547c89b8864c18",
         "sha256": "08f154d1be5055335e3b3988795c966d0fd3cf2ccd31c71a8760504dc50851d2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ae8c1e2dc3ada7f9b57a33556bc2a0aade7182f9d5b276efbf2b387f3213cfe6"
     }
   }
