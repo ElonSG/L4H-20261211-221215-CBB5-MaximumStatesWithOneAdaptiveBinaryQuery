@@ -16,6 +16,26 @@ The state operators satisfy $\rho_i\succeq 0$ and $\operatorname{tr}(\rho_i)=1$,
 
 In the formal target a finite measurement has effects $M_z\succeq 0$ with $\sum_z M_z=I_d$. At every outcome $z$, there is a candidate set $S_z$ of at most two labels such that $\operatorname{tr}(\rho_i M_z)=0$ for every $i\notin S_z$. A binary answer can separate the two candidates whenever both are present.
 
+## Source attribution
+
+Authors: Hanwool Lee, Teiko Heinosaari
+
+Location: Page five, Maximal Number of Perfectly Distinguishable States, final paragraph before Discussion.
+
+Hanwool Lee and Teiko Heinosaari posed the exact maximum question and gave a construction attaining the stated count. Their Proposition Three gives the upper bound in dimensions up to three.
+
+Previous manuscript commit: `5f085c29b080a624bb029531c39af09d2826cbe0`
+
+## 中文题名
+
+一次自适应二元查询可完美判别的最大量子态数
+
+## 中文题面
+
+对每个正整数 $d$，确定最大的 $n$，使得 $\mathbb{C}^d$ 上存在 $n$ 个两两不同的密度算子，可通过测量后的一次自适应二元查询实现完美判别。接收方先实施有限结果的正算子值测量，再根据测量结果把态标签划分为两组。发送方如实返回真实标签位于哪一组，接收方用这一比特和测量结果猜测标签。
+
+精确值目标为 $\left\lfloor 3d/2\right\rfloor$。既要构造达到该值的系综，也要证明任何能以此方式完美判别的系综至多含这么多个态。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
