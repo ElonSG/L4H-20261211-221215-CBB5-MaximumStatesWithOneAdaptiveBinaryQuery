@@ -32,6 +32,10 @@ theorem upperBQ (d n : ℕ) (hf : feasibleBQ d n) : n≤3*d/2 := by
     exact singleton_states_eqBQ B (states a) (states b) hB
       (hStates a).1.1 (hStates b).1.1 (hStates a).2 (hStates b).2 z ha hb
 
+theorem targetBQ_iff : wishpool_target_prop ↔
+    ∀ d, 0<d → feasibleBQ d (3*d/2) ∧ ∀ n, feasibleBQ d n→n≤3*d/2 := by
+  rfl
+
 theorem wishpool_solution : wishpool_target_prop := by
   apply targetBQ_iff.mpr
   intro d hd

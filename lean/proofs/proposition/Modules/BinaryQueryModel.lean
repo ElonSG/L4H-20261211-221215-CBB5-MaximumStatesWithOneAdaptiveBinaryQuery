@@ -31,7 +31,3 @@ theorem positiveBQ_iff {d : ℕ} (A : MatBQ d) : positiveBQ A ↔ A.PosSemidef :
     exact Complex.nonneg_iff.mpr ⟨hre,hreal.symm⟩
   · rintro ⟨hH,h⟩
     exact ⟨hH,fun v=>(Complex.nonneg_iff.mp (h v)).1⟩
-
-theorem targetBQ_iff : wishpool_target_prop ↔
-    ∀ d, 0<d → feasibleBQ d (3*d/2) ∧ ∀ n, feasibleBQ d n→n≤3*d/2 := by
-  rfl
